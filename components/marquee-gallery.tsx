@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 
 export default function MarqueeGallery() {
-  const images = ["2.png", "3.png", "4.png", "5.png", "1.png", "2.png", "3.png", "4.png"]
+  const images = ["3.png", "4.png", "5.png", "1.png", "3.png", "4.png"]
 
   return (
     <div className="w-full bg-[#FAF8F3] py-16 sm:py-24 overflow-hidden">

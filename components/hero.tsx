@@ -99,7 +99,7 @@ export default function Hero() {
             className="flex justify-center relative"
           >
             <motion.img
-              src="1.png"
+              src="10.webp"
               alt="Aarohi Mehra"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -399,8 +399,6 @@ export default function Hero() {
           </div>
         )}
       </AnimatePresence>
-
-      
     </>
   )
 }
