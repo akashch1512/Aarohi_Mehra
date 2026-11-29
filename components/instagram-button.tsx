@@ -1,5 +1,3 @@
-"use client"
-
 import { Instagram } from "lucide-react"
 
 export default function InstagramButton() {
@@ -8,13 +6,14 @@ export default function InstagramButton() {
       href="https://instagram.com/aarohimehra_10"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-8 right-8 z-30 flex flex-col items-center gap-2 group"
+      aria-label="Follow Aarohi on Instagram"
+      className="group fixed bottom-5 right-5 z-30 flex items-center gap-3 sm:bottom-8 sm:right-8"
     >
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#FF6B9D] to-[#C13584] flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 cursor-pointer">
-        <Instagram className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-      </div>
-      <span className="text-xs sm:text-sm font-medium text-[#1a1a1a] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+      <span className="hidden translate-x-2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink opacity-0 shadow-sm backdrop-blur transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
         Follow
+      </span>
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FF6B9D] to-[#C13584] shadow-lg transition-transform duration-300 group-hover:scale-[1.08] sm:h-14 sm:w-14">
+        <Instagram className="h-6 w-6 text-white sm:h-7 sm:w-7" aria-hidden="true" />
       </span>
     </a>
   )

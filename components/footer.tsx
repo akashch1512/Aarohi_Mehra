@@ -1,93 +1,77 @@
-"use client"
+const connectLinks = [
+  { label: "Instagram", href: "https://instagram.com/aarohimehra_10" },
+  { label: "Twitter", href: "https://twitter.com" },
+  { label: "TikTok", href: "https://tiktok.com" },
+]
+
+const exploreLinks = [
+  { label: "Home", href: "#top" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Collaborate", href: "#book" },
+]
+
+const linkClass = "text-sm text-white/70 transition-colors hover:text-white"
+const headingClass = "mb-4 text-xs uppercase tracking-[0.2em] text-caramel"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-black text-white py-16 mt-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 pb-12 border-b border-gray-800">
-          {/* Brand Section */}
+    <footer className="bg-forest-deep py-16 text-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 pb-12 md:grid-cols-4">
+          {/* Brand */}
           <div className="md:col-span-2">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center mb-4">
-              <span className="text-white font-serif text-xl font-bold">A</span>
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-forest to-forest-deep ring-1 ring-white/20">
+                <span className="font-serif text-xl font-bold text-white">A</span>
+              </div>
+              <span className="font-serif text-xl">Aarohi Mehra</span>
             </div>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              Aarohi Mehra - Your next-gen AI influencer crafting authentic connections through innovative content and
-              genuine engagement.
+            <p className="max-w-sm text-sm leading-relaxed text-white/70">
+              Your next-gen AI influencer crafting authentic connections through innovative content and genuine
+              engagement.
             </p>
           </div>
 
-          {/* Links Section 1 */}
+          {/* Connect */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Connect</h4>
+            <h4 className={headingClass}>Connect</h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors text-sm"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://twitter.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors text-sm"
-                >
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://tiktok.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors text-sm"
-                >
-                  TikTok
-                </a>
-              </li>
+              {connectLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Links Section 2 */}
+          {/* Explore */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Info</h4>
+            <h4 className={headingClass}>Explore</h4>
             <ul className="space-y-2">
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Contact
-                </a>
-              </li>
+              {exploreLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className={linkClass}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">© {currentYear} Aarohi Mehra. All rights reserved.</p>
-          <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-              Privacy Policy
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center gap-4 border-t border-white/10 pt-8 md:flex-row md:justify-between">
+          <p className="text-sm text-white/60">© {currentYear} Aarohi Mehra. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="#" className={linkClass}>
+              Privacy
             </a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-              Terms of Service
+            <a href="#" className={linkClass}>
+              Terms
             </a>
           </div>
         </div>

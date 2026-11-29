@@ -1,37 +1,34 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { Suspense } from "react"
-import { Inter_Tight, JetBrains_Mono, Playfair_Display, Poppins } from "next/font/google"
+import { JetBrains_Mono, Playfair_Display, Poppins } from "next/font/google"
 import "./globals.css"
-
-const instrumentSans = Inter_Tight({
-  variable: "--font-sans",
-  subsets: ["latin"],
-})
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400"],
+  display: "swap",
 })
 
 const playfairDisplay = Playfair_Display({
-  variable: "--font-serif",
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
 })
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
 })
 
 export const metadata: Metadata = {
   title: "Aarohi Mehra | AI Influencer",
   description: "Born to stand out, not scroll past. Experience the future of digital influence with Aarohi Mehra.",
-  generator: "v0.app",
 }
 
 export default function RootLayout({
@@ -40,11 +37,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`font-sans ${instrumentSans.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} ${poppins.variable}`}
+        className={`${jetbrainsMono.variable} ${playfairDisplay.variable} ${poppins.variable} font-sans antialiased`}
       >
-        <Suspense fallback={null}>{children}</Suspense>
+        {children}
         <Analytics />
       </body>
     </html>
