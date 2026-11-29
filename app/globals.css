@@ -76,7 +76,17 @@
 }
 
 @theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono);
+  --color-cream: #faf8f3;
+  --color-sand: #f5f1e8;
+  --color-forest: #2d5f4f;
+  --color-forest-deep: #1a3a2e;
+  --color-caramel: #c4956a;
+  --color-caramel-dark: #b5865a;
+  --color-taupe: #8b7355;
+  --color-ink: #1a1a1a;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -123,22 +133,38 @@
     @apply bg-background text-foreground;
   }
 
-  /* Added serif font styles for elegant typography */
-  @font-face {
-    font-family: "Playfair Display";
-    src: url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap");
-  }
+}
 
-  @font-face {
-    font-family: "Poppins";
-    src: url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+/* Seamless, GPU-only marquee */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-
-  .font-serif {
-    font-family: "Playfair Display", serif;
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
+}
 
-  .font-sans {
-    font-family: "Poppins", sans-serif;
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
